@@ -53,7 +53,7 @@ textarea {
 }
 
 ::selection {
-  background: var(--clay-wash);
+  background: var(--accent-wash);
   color: var(--ink);
 }
 
@@ -131,7 +131,7 @@ html[lang='en'] .wordmark {
 }
 
 .wordmark__dot {
-  color: var(--clay);
+  color: var(--accent);
 }
 
 .appbar__tagline {
@@ -273,7 +273,7 @@ html[lang='ar'] .eyebrow {
 .progress__fill {
   display: block;
   height: 100%;
-  background: var(--clay);
+  background: var(--accent);
   border-radius: inherit;
   transition: width 320ms var(--ease);
 }
@@ -337,7 +337,7 @@ html[lang='ar'] .eyebrow {
 }
 
 .btn--primary {
-  background: var(--clay);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -346,7 +346,7 @@ html[lang='ar'] .eyebrow {
 }
 
 .btn--primary:hover:not(:disabled) {
-  background: var(--clay-deep);
+  background: var(--accent-deep);
 }
 
 .btn--quiet {
@@ -406,8 +406,8 @@ html[lang='ar'] .eyebrow {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  color: var(--clay);
-  background: var(--clay-wash);
+  color: var(--accent);
+  background: var(--accent-wash);
 }
 
 .composer__input {
@@ -838,8 +838,8 @@ html[lang='ar'] .eyebrow {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  color: var(--clay);
-  background: var(--clay-wash);
+  color: var(--accent);
+  background: var(--accent-wash);
 }
 
 .panel--error .panel__icon {
@@ -975,14 +975,14 @@ html[lang='ar'] .field__label {
 .toast__action {
   border: 0;
   background: transparent;
-  color: var(--clay);
+  color: var(--accent);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
 }
 
 [data-theme='dark'] .toast__action {
-  color: var(--clay);
+  color: var(--accent);
 }
 
 .toast--error .toast__action {

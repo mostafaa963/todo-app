@@ -18,9 +18,9 @@
   --ink-faint: #8b847a;
 
   /* one accent, used sparingly: clay */
-  --clay: #9a3f22;
-  --clay-deep: #7d2f16;
-  --clay-wash: #f4e6dd;
+  --accent: #9a3f22;
+  --accent-deep: #7d2f16;
+  --accent-wash: #f4e6dd;
 
   --moss: #3f6b4f;
   --oxblood: #8d2f2f;
@@ -51,9 +51,9 @@
   --ink-soft: #b6aea2;
   --ink-faint: #877f75;
 
-  --clay: #e08a63;
-  --clay-deep: #f0a07c;
-  --clay-wash: rgba(224, 138, 99, 0.13);
+  --accent: #e08a63;
+  --accent-deep: #f0a07c;
+  --accent-wash: rgba(224, 138, 99, 0.13);
 
   --moss: #86b596;
   --oxblood: #e08a8a;
