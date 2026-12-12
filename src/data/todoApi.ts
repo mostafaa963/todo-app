@@ -140,13 +140,22 @@ export function readApiBaseUrlFromQuery(): string {
 }
 
 /**
- * Resolution order: ?api= in the URL, then the saved value, then (in dev) the
- * Vite proxy at the app's own origin. An empty string means "ask the user".
+ * The API this project ships with. A production build talks to it by default so
+ * the published URL works for anyone who opens it; ?api= and the saved value
+ * still win, and the connection panel can point somewhere else at any time.
+ * Override the default with VITE_API_BASE_URL at build time.
+ */
+export const DEMO_API_BASE_URL = import.meta.env['VITE_API_BASE_URL'] ?? 'https://mostafaa963-todo.runasp.net';
+
+/**
+ * Resolution order: ?api= in the URL, then the saved value, then the demo API
+ * in a production build, then (in dev) the Vite proxy at the app's own origin.
+ * An empty string means "ask the user".
  */
 export function resolveInitialApiBaseUrl(): string {
   const fromQuery = readApiBaseUrlFromQuery();
   if (fromQuery.length > 0) return fromQuery;
   const stored = readStoredApiBaseUrl();
   if (stored.length > 0) return stored;
-  return import.meta.env.DEV ? window.location.origin : '';
+  return import.meta.env.DEV ? window.location.origin : DEMO_API_BASE_URL;
 }
