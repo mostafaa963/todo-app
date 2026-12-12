@@ -254,6 +254,55 @@ html[lang='ar'] .eyebrow {
 
 /* ---------- progress ---------- */
 
+/* One percentage, two readouts: a linear one for the wide-screen rail and a
+   dial for the phone header. CSS picks the readout; the markup is shared. */
+.progress__linear {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.progress__dial {
+  display: none;
+}
+
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ring__track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 6;
+}
+
+.ring__arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 420ms var(--ease);
+}
+
+.ring__label {
+  font-size: 19px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .progress__value {
   font-size: 40px;
   font-weight: 600;
@@ -383,7 +432,7 @@ html[lang='ar'] .eyebrow {
   gap: 10px;
   padding: 14px 16px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--surface);
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
@@ -1029,34 +1078,33 @@ html[lang='ar'] .field__label {
 
 /* ---------- responsive ---------- */
 
-@media (max-width: 900px) {
+/* The two-column workspace needs 520px of board, a 296px rail and a 48px gap
+   inside the 28px gutters, so the structure changes at 960px rather than at the
+   old 900px. Below it the same components become one airy column. */
+@media (max-width: 959px) {
   .app {
+    max-width: 720px;
     padding: 24px 18px 56px;
   }
 
   .workspace {
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-    padding-top: 20px;
+    gap: 0;
+    padding-top: 22px;
   }
 
   .rail {
     position: static;
     order: -1;
-    display: grid;
-    grid-template-columns: auto 1fr;
     align-items: center;
-    gap: 8px 16px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--line);
+    gap: 14px;
+    padding-bottom: 22px;
+    text-align: center;
   }
 
   .rail__block:first-child {
-    display: contents;
-  }
-
-  .rail .eyebrow {
-    display: none;
+    align-items: center;
+    gap: 12px;
   }
 
   .rail__block--api,
@@ -1064,24 +1112,90 @@ html[lang='ar'] .field__label {
     display: none;
   }
 
-  .progress__value {
-    grid-row: 1;
-    grid-column: 1;
-    font-size: 28px;
+  .progress__linear {
+    display: none;
   }
 
-  .progress__bar {
-    grid-row: 2;
-    grid-column: 1 / -1;
+  .progress__dial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
   }
 
   .counts {
-    grid-row: 1;
-    grid-column: 2;
-    justify-self: end;
+    justify-content: center;
+    gap: 0 20px;
     width: auto;
-    margin-top: 0;
-    gap: 0 14px;
+    margin-top: 2px;
+  }
+
+  .counts__item {
+    text-align: center;
+  }
+
+  .composer {
+    padding: 16px;
+  }
+
+  .composer__input {
+    font-size: 15.5px;
+  }
+
+  .toolbar {
+    justify-content: center;
+    margin: 24px 0 14px;
+  }
+
+  .list-count {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .task {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .task:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .task__title {
+    font-size: 15.5px;
+  }
+
+  .task__notes {
+    margin-top: 4px;
+  }
+
+  .task__meta {
+    margin-top: 8px;
+    font-size: 11.5px;
+  }
+
+  .checkbox {
+    margin-top: 3px;
+  }
+
+  .checkbox__box {
+    width: 20px;
+    height: 20px;
+  }
+
+  .footer {
+    justify-content: center;
   }
 }
 
@@ -1111,7 +1225,7 @@ html[lang='ar'] .field__label {
   }
 
   .task {
-    padding: 13px 14px;
+    padding: 14px 15px;
   }
 }
 
