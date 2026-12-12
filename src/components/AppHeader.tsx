@@ -1,5 +1,5 @@
-import { useI18n } from '../i18n/I18nProvider';
 import type { Theme } from '../hooks/useTheme';
+import { useI18n } from '../i18n/I18nProvider';
 import { Icon } from './Icon';
 
 interface AppHeaderProps {
@@ -10,46 +10,52 @@ interface AppHeaderProps {
   connectionTone: 'ok' | 'warn' | 'idle' | 'off';
 }
 
-export function AppHeader({ theme, onToggleTheme, onOpenSettings, connectionLabel, connectionTone }: AppHeaderProps) {
+export function AppHeader({
+  theme,
+  onToggleTheme,
+  onOpenSettings,
+  connectionLabel,
+  connectionTone,
+}: AppHeaderProps) {
   const { t, toggleLang } = useI18n();
 
   return (
-    <header className="app-header">
-      <div className="brand">
-        <span className="brand__mark" aria-hidden="true">
-          <Icon name="check" size={20} />
+    <header className="appbar">
+      <div className="appbar__brand">
+        <span className="wordmark">
+          {t('appName')}
+          <span className="wordmark__dot" aria-hidden="true">
+            .
+          </span>
         </span>
-        <div className="brand__text">
-          <h1 className="brand__name">{t('appName')}</h1>
-          <p className="brand__tagline">{t('appTagline')}</p>
-        </div>
+        <span className="appbar__tagline">{t('appTagline')}</span>
       </div>
 
-      <div className="app-header__actions">
-        <span className={`status status--${connectionTone}`}>
-          <span className="status__dot" aria-hidden="true" />
+      <div className="appbar__actions">
+        <span className={`chip chip--${connectionTone}`}>
+          <span className="chip__dot" aria-hidden="true" />
           {connectionLabel}
         </span>
-        <button type="button" className="btn btn--ghost" onClick={toggleLang} aria-label={t('languageToggle')}>
+        <button type="button" className="btn btn--quiet btn--sm" onClick={toggleLang} aria-label={t('languageToggle')}>
           {t('languageToggle')}
         </button>
         <button
           type="button"
-          className="btn btn--ghost btn--icon"
+          className="btn btn--quiet btn--icon"
           onClick={onToggleTheme}
           aria-label={t('themeToggle')}
           title={t('themeToggle')}
         >
-          <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18} />
+          <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
         </button>
         <button
           type="button"
-          className="btn btn--ghost btn--icon"
+          className="btn btn--quiet btn--icon"
           onClick={onOpenSettings}
           aria-label={t('settings')}
           title={t('settings')}
         >
-          <Icon name="link" size={18} />
+          <Icon name="link" size={17} />
         </button>
       </div>
     </header>

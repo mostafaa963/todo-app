@@ -79,7 +79,8 @@ src/
 - **View state lives in the URL.** Filter, search and sort are query parameters, so a view can be reloaded, linked or bookmarked.
 - **i18n is first-class.** Arabic (RTL) and English (LTR) with `dir` switching on `<html>`, logical CSS properties throughout, and `Intl` formatting per language.
 - **Accessibility.** Native checkbox semantics, labelled controls, `aria-live` announcements, visible focus rings, keyboard shortcuts (`n`, `/`, `Esc`), a skip link, and `prefers-reduced-motion` support.
-- **No UI kit.** Design tokens in `styles/tokens.css`, light and dark themes, one accent colour, and `@media (prefers-color-scheme)` for the initial theme.
+- **No UI kit.** Design tokens in `styles/tokens.css`. Warm paper ground (`#f6f2ea`), charcoal ink (`#1b1917`) and a single clay accent (`#9a3f22`) used only for the primary action, the progress fill and the focus ring; hairline rules instead of drop shadows; a circular checkbox; tabular numerals throughout. Dark theme is a warm charcoal, not a blue-black, and the initial theme follows `prefers-color-scheme`.
+- **Editorial layout.** A wide task board plus a sticky rail carrying progress, counts and the API address; below 900px the rail collapses into a one-line progress strip and the board takes the full width.
 
 ## Scripts
 

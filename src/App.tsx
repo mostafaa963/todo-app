@@ -2,7 +2,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { AppHeader } from './components/AppHeader';
 import { Composer } from './components/Composer';
 import { ConnectionPanel } from './components/ConnectionPanel';
-import { StatsCard } from './components/StatsCard';
+import { ProgressPanel } from './components/ProgressPanel';
 import { Toast } from './components/Toast';
 import { TodoList } from './components/TodoList';
 import { Toolbar } from './components/Toolbar';
@@ -62,8 +62,7 @@ function Workspace() {
         : t('statusConnected');
   const connectionTone = unconfigured ? 'off' : failed ? 'warn' : todos.status === 'loading' ? 'idle' : 'ok';
 
-  const noticeMessage =
-    todos.notice === null ? '' : `${t('errorMutation')} ${apiErrorMessage(todos.notice, t)}`;
+  const noticeMessage = todos.notice === null ? '' : `${t('errorMutation')} ${apiErrorMessage(todos.notice, t)}`;
 
   return (
     <div className="app">
@@ -79,59 +78,75 @@ function Workspace() {
         connectionTone={connectionTone}
       />
 
-      <main className="app__main" id="main">
-        <ConnectionPanel
-          baseUrl={baseUrl}
-          status={todos.status}
-          error={todos.error}
-          forceEdit={showSettings}
-          onConnect={connect}
-          onRetry={() => void todos.refresh()}
-          onCancelEdit={() => setShowSettings(false)}
-        />
+      <main className="workspace" id="main">
+        <section className="board">
+          <ConnectionPanel
+            baseUrl={baseUrl}
+            status={todos.status}
+            error={todos.error}
+            forceEdit={showSettings}
+            onConnect={connect}
+            onRetry={() => void todos.refresh()}
+            onCancelEdit={() => setShowSettings(false)}
+          />
+
+          {todos.isConfigured && (
+            <>
+              <Composer inputRef={composerRef} disabled={todos.status === 'error'} onAdd={todos.add} />
+
+              <Toolbar
+                view={view}
+                counts={counts}
+                refreshing={todos.status === 'loading'}
+                searchRef={searchRef}
+                onChange={updateView}
+                onRefresh={() => void todos.refresh()}
+              />
+
+              <p className="list-count">{t('listCount', { shown: visible.length, total: stats.total })}</p>
+
+              {todos.status === 'loading' && todos.todos.length === 0 ? (
+                <ul className="tasks" aria-hidden="true">
+                  {[0, 1, 2].map((row) => (
+                    <li className="task task--skeleton" key={row}>
+                      <span className="skeleton skeleton--box" />
+                      <span className="skeleton skeleton--line" />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <TodoList
+                  todos={visible}
+                  filter={view.filter}
+                  searching={view.query.trim().length > 0}
+                  pendingIds={todos.pendingIds}
+                  onToggle={(todo) => void todos.toggle(todo)}
+                  onSave={todos.save}
+                  onDelete={(todo) => void todos.remove(todo)}
+                />
+              )}
+            </>
+          )}
+        </section>
 
         {todos.isConfigured && (
-          <>
-            <StatsCard stats={stats} />
-
-            <Composer inputRef={composerRef} disabled={todos.status === 'error'} onAdd={todos.add} />
-
-            <Toolbar
-              view={view}
-              counts={counts}
-              refreshing={todos.status === 'loading'}
-              searchRef={searchRef}
-              onChange={updateView}
-              onRefresh={() => void todos.refresh()}
-            />
-
-            <p className="list-count">{t('listCount', { shown: visible.length, total: stats.total })}</p>
-
-            {todos.status === 'loading' && todos.todos.length === 0 ? (
-              <ul className="tasks" aria-hidden="true">
-                {[0, 1, 2].map((row) => (
-                  <li className="task task--skeleton" key={row}>
-                    <span className="skeleton skeleton--box" />
-                    <span className="skeleton skeleton--line" />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <TodoList
-                todos={visible}
-                filter={view.filter}
-                searching={view.query.trim().length > 0}
-                pendingIds={todos.pendingIds}
-                onToggle={(todo) => void todos.toggle(todo)}
-                onSave={todos.save}
-                onDelete={(todo) => void todos.remove(todo)}
-              />
-            )}
-          </>
+          <aside className="rail">
+            <ProgressPanel stats={stats} />
+            <div className="rail__block rail__block--api">
+              <p className="eyebrow">{t('settings')}</p>
+              <p className="rail__api" dir="ltr">
+                {baseUrl}
+              </p>
+              <button type="button" className="btn btn--quiet btn--sm" onClick={() => setShowSettings(true)}>
+                {t('changeApi')}
+              </button>
+            </div>
+            <p className="rail__hint">{t('shortcutsHint')}</p>
+          </aside>
         )}
       </main>
 
-      <footer className="app-footer">
+      <footer className="footer">
         <span>{t('footerNote')}</span>
         <span>{t('shortcutsHint')}</span>
       </footer>
